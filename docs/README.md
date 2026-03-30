@@ -13,6 +13,7 @@
 6. [Setting up a GitHub App to use with The Power](setting-up-a-gh-app.md)
 7. [GitHub API Learning Resources](resources.md)
 8. [Scaling to create larger environments](scale.md)
+9. [Copilot CLI Plugin](#copilot-cli-plugin)
 
 ## What is The Power?
 *The Power* is a simple test framework for GitHub's API's. It's goal is to help you learn to interact with and understand GitHub API's by building test scenarios such as; a repository with a pull request, teams and users on a testing instance of [GitHub Enterprise](https://docs.github.com/en/enterprise-server/admin/overview/about-github-enterprise-server) or GitHub.com a pre-existing [Organization](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/about-organizations) and [Enterprise Account](https://docs.github.com/en/get-started/onboarding/getting-started-with-github-enterprise-cloud).
@@ -105,3 +106,33 @@ jsonpath "$.full_name" == "{{ org}}/{{ repo }}"
 
 ### Why The Power
 There are lots of great tools like [JMeter](https://jmeter.apache.org/) for interacting with API's and building testsuites and many of the latest API's come with their own interactive documentation built-in like the [swagger petstore](https://petstore.swagger.io/). The Power is a solution for times and places where those tools just aren't available.
+
+## Copilot CLI Plugin
+
+The Power includes a [Copilot CLI plugin](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-cli-plugins) that gives AI agents the knowledge to configure, run, and manage the-power test environments.
+
+### Install
+
+```
+copilot plugin install gm3dmo/the-power:copilot-plugin
+```
+
+### What it provides
+
+**Skills** - on-demand instructions that Copilot loads when relevant:
+
+| Skill | Purpose |
+|-------|---------|
+| `configure` | Set up `.gh-api-examples.conf` for a target instance |
+| `choose-testcase` | Pick the right `build-testcase-*` script for your goal |
+| `run-testcase` | Execute a testcase and interpret the output |
+| `scale-environment` | Bulk-create repos, users, orgs, and teams |
+| `cleanup` | Safely delete resources created by the-power |
+| `troubleshoot` | Diagnose SSL, token, HTTP, and config issues |
+| `setup-github-app` | Register and configure a GitHub App |
+
+**Hooks** - safety guardrails that run automatically:
+
+- Blocks destructive operations (`delete-*`, `suspend-*`) without user confirmation
+- Blocks bulk creation (`create-many-*`) with high counts without approval
+- Warns when using classic PATs on github.com
