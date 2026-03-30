@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "./hooks/guard-destructive-ops.sh",
+        "comment": "Require explicit user confirmation for destructive operations"
+      },
+      {
+        "type": "command",
+        "bash": "./hooks/guard-scaling-ops.sh",
+        "comment": "Warn when scaling scripts use very high counts"
+      },
+      {
+        "type": "command",
+        "bash": "./hooks/guard-token-scope.sh",
+        "comment": "Warn about classic PATs on github.com"
+      }
+    ]
+  }
+}

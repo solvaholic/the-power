@@ -1,0 +1,22 @@
+{
+  "name": "the-power",
+  "description": "Skills and safety hooks for the-power, a lightweight GitHub API test environment framework. Helps agents configure instances, choose and run testcases, scale environments, clean up resources, and troubleshoot issues.",
+  "version": "0.1.0",
+  "author": {
+    "name": "gm3dmo"
+  },
+  "license": "MIT",
+  "homepage": "https://gm3dmo.github.io/the-power/",
+  "repository": "https://github.com/gm3dmo/the-power",
+  "keywords": [
+    "github",
+    "api",
+    "testing",
+    "ghes",
+    "enterprise",
+    "testcase",
+    "environment"
+  ],
+  "skills": "skills/",
+  "hooks": "hooks.json"
+}
