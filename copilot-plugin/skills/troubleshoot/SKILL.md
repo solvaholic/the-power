@@ -123,13 +123,17 @@ Run these scripts to verify your environment is working:
 
 | Script | Purpose |
 |--------|---------|
-| `./check-a-token.sh` | Verify the token is valid |
-| `./get-authenticated-user.sh` | Check who the token belongs to |
-| `./get-rate-limit-status-for-the-authenticated-user.sh` | Verify the token works and check rate limits |
-| `./list-rate-limit.sh` | Check rate limit status |
+| `./get-authenticated-user.sh` | **Start here.** Confirms the token is valid and shows the login |
+| `./get-an-organization.sh` | Verify the target org exists and is accessible |
+| `./get-rate-limit-status-for-the-authenticated-user.sh` | Check rate limits (may 404 on GHES if rate limiting is disabled) |
 
-Start with `./check-a-token.sh` to confirm the token is accepted, then
-use `./get-authenticated-user.sh` to verify the token identity.
+Start with `./get-authenticated-user.sh` to confirm the token is accepted
+and see which user it belongs to. Then use `./get-an-organization.sh` to
+verify the target org.
+
+> **Note:** `check-a-token.sh` POSTs to the `/applications` endpoint and
+> often returns 401 on GHES even with a valid token. Prefer
+> `get-authenticated-user.sh` for token validation.
 
 ## GHES Admin API Issues
 

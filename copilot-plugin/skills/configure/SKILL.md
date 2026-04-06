@@ -211,19 +211,38 @@ GHES instances also support:
 After running `configure.py`, verify the config works:
 
 ```bash
-./get-rate-limit-status-for-the-authenticated-user.sh
+./get-authenticated-user.sh
 ```
 
-A successful response returns JSON with `resources` and `rate` objects,
+A successful response returns JSON with the authenticated user's `login`,
 confirming the hostname, token, and API URL are all correct.
+
+Then verify the target org exists:
+
+```bash
+./get-an-organization.sh
+```
+
+If this returns 404, the org does not exist yet. On GHES you can create it:
+
+```bash
+curl -sk -X POST \
+  -H "Authorization: token ${GITHUB_TOKEN}" \
+  -H "Content-Type: application/json" \
+  "${GITHUB_API_BASE_URL}/admin/organizations" \
+  -d "{\"login\":\"${org}\",\"admin\":\"$(./get-authenticated-user.sh | jq -r .login)\"}"
+```
+
+Or use `build-all.sh` instead of `build-testcase` - it creates the org,
+team, and users automatically.
 
 Other useful validation scripts:
 
 | Script | Purpose |
 |--------|---------|
-| `./check-a-token.sh` | Verify the token format and validity |
 | `./get-authenticated-user.sh` | Confirm which user the token belongs to |
 | `./get-an-organization.sh` | Verify the target org exists and is accessible |
+| `./get-rate-limit-status-for-the-authenticated-user.sh` | Check rate limits (may 404 on GHES if rate limiting is disabled) |
 
 ## Integration with ghe-boot and cs-boot
 

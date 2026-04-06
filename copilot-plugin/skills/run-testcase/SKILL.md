@@ -51,6 +51,28 @@ running anything.
 
 3. **A valid Personal Access Token (PAT)** configured in `.gh-api-examples.conf`.
 
+## Before you run
+
+Most `build-testcase*` scripts assume the target **org already exists**.
+Before running a testcase, verify the org is accessible:
+
+```bash
+./get-an-organization.sh
+```
+
+If it returns 404, either:
+
+- **Create the org first** (GHES only - requires site-admin token):
+  ```bash
+  curl -sk -X POST \
+    -H "Authorization: token ${GITHUB_TOKEN}" \
+    -H "Content-Type: application/json" \
+    "${GITHUB_API_BASE_URL}/admin/organizations" \
+    -d "{\"login\":\"${org}\",\"admin\":\"$(./get-authenticated-user.sh | jq -r .login)\"}"
+  ```
+- **Use `build-all.sh`** instead - it creates the org, team, and users
+  before building the testcase.
+
 ## How to Run
 
 ### Full testcases (build-testcase scripts)
