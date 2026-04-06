@@ -21,6 +21,22 @@ Remove resources created by the-power scripts. Each cleanup script sources
 `GITHUB_TOKEN`, `org`, `repo`) and uses `curl` to call the appropriate
 GitHub REST API DELETE (or PUT) endpoint.
 
+## Working directory
+
+All cleanup scripts **must** be run from the root of a the-power repository
+clone (the directory containing `.gh-api-examples.conf` and the
+`delete-*.sh` scripts).
+
+Find an existing clone:
+
+```bash
+find ~ -maxdepth 5 -name "delete-repo.sh" -path "*/the-power/*" 2>/dev/null
+```
+
+**Worktree warning:** If you are in a Copilot worktree, you may be in the
+wrong project directory. Verify `.gh-api-examples.conf` exists and points at
+the correct target instance before running any delete script.
+
 ## Safety warnings
 
 - **Deletions are IRREVERSIBLE.** There is no undo.

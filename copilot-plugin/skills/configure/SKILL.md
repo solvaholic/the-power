@@ -30,6 +30,31 @@ sources for connection settings. The configuration script `configure.py`
 collects your target hostname, personal access token, and org name, then
 writes the conf file into the current directory.
 
+## Working directory
+
+All scripts **must** be run from the root of a the-power repository clone.
+If you are inside a Copilot worktree or a different project checkout, you
+are probably NOT in the right directory.
+
+Find an existing clone:
+
+```bash
+find ~ -maxdepth 5 -name "configure.py" -path "*/the-power/*" -not -path "*/copilot-plugin/*" 2>/dev/null
+```
+
+Or clone fresh:
+
+```bash
+git clone https://github.com/gm3dmo/the-power.git
+cd the-power
+```
+
+**Worktree warning:** Tools like github-app create worktrees under
+`~/.copilot/copilot-worktrees/` or `~/.copilot/worktrees/`. These paths
+look like project roots but may be detached from the main checkout. Always
+verify you are in a directory that contains `configure.py`, `build-testcase`,
+and the other shell scripts before running commands.
+
 ## Interactive mode
 
 Run `configure.py` with no arguments to be prompted for each value:

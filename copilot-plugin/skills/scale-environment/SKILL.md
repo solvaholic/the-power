@@ -20,6 +20,22 @@ keywords:
 Bulk-create GitHub resources to populate a test environment. Three performance
 tiers are available depending on how fast you need to go.
 
+## Working directory
+
+All scaling scripts **must** be run from the root of a the-power repository
+clone (the directory containing `.gh-api-examples.conf` and the
+`create-many-*.sh` scripts).
+
+Find an existing clone:
+
+```bash
+find ~ -maxdepth 5 -name "create-many-repos.sh" -path "*/the-power/*" 2>/dev/null
+```
+
+**Worktree warning:** If you are in a Copilot worktree, verify you are in
+the correct directory before bulk-creating resources. Check that
+`.gh-api-examples.conf` exists and points at the intended target instance.
+
 ## Safety first
 
 Start small. Create 10-50 resources to verify your config before scaling to

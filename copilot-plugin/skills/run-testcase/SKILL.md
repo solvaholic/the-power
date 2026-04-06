@@ -16,6 +16,23 @@ keywords:
 
 Run testcases from the-power and interpret their output. Testcases create GitHub resources (repos, branches, issues, pull requests, workflows) via the GitHub API using curl.
 
+## Working directory
+
+All scripts **must** be run from the root of a the-power repository clone
+(the directory containing `build-testcase`, `configure.py`, and
+`.gh-api-examples.conf`).
+
+Find an existing clone:
+
+```bash
+find ~ -maxdepth 5 -name "build-testcase" -path "*/the-power/*" 2>/dev/null
+```
+
+**Worktree warning:** If you are in a Copilot worktree
+(`~/.copilot/copilot-worktrees/` or `~/.copilot/worktrees/`), you may be in
+the wrong project. Verify the current directory has the build scripts before
+running anything.
+
 ## Prerequisites
 
 1. **`.gh-api-examples.conf` must exist** in the working directory. Generate it with:

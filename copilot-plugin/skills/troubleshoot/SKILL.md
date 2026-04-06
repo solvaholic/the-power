@@ -26,6 +26,10 @@ keywords:
 Use this skill to diagnose and resolve common issues when working with
 the-power scripts and the GitHub API.
 
+> **Note:** Diagnostic scripts must be run from the root of a the-power
+> clone (the directory containing `.gh-api-examples.conf`). If you are in
+> a Copilot worktree or another project, `cd` there first.
+
 ## Known Issues
 
 ### SSL certificate verification failures (macOS Python)

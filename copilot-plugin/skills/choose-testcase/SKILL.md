@@ -15,6 +15,10 @@ description: >
 different kind of GitHub API test environment. This skill helps you pick the
 right one.
 
+> **Note:** All build scripts must be run from the root of a the-power clone.
+> If you are in a Copilot worktree or another project, `cd` to the directory
+> containing `build-testcase` before running any script.
+
 ## Prerequisites
 
 Every build script sources `.gh-api-examples.conf` at the repo root (either

@@ -22,6 +22,9 @@ This skill walks through the full process of creating a GitHub App and
 configuring the-power to authenticate with it. At the end you will have a
 working `ghs_` installation token you can use with the-power scripts.
 
+> **Note:** All scripts referenced here must be run from the root of a
+> the-power clone (the directory containing `.gh-api-examples.conf`).
+
 ## Prerequisites
 
 - A GitHub organization where you have admin access.
